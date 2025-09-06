@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المصحف الشريف</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="selections-cards-grid">
+        <div class="selection-card" data-type="memorize" data-status="done">
+            <div class="card-title"> <b>تم الحفظ</b></div>
+            <div class="card-body" id="card-memorize-done">
+                <div class="selection-range-row"
+                    data-from-surah="الفاتحة"
+                    data-from-ayah="1"
+                    data-to-surah="البقرة"
+                    data-to-ayah="5"
+                    data-type="memorize"
+                    data-status="done"
+                   >
+                    <span class="selection-range-text">من <b>الفاتحة 1</b> إلى <b>البقرة 5</b></span>
+                    <button title="حذف هذا النطاق">✕</button>
+                </div>
+            </div>
+        </div>
+        <div class="selection-card" data-type="memorize" data-status="required">
+            <div class="card-title"> <b>مطلوب الحفظ</b></div>
+            <div class="card-body" id="card-memorize-required">
+                <div class="selection-range-row"
+                    data-from-surah="البقرة"
+                    data-from-ayah="10"
+                    data-to-surah="آل عمران"
+                    data-to-ayah="15"
+                    data-type="memorize"
+                    data-status="required"
+                   >
+                    <span class="selection-range-text">من <b>البقرة 10</b> إلى <b>آل عمران 15</b></span>
+                    <button title="حذف هذا النطاق">✕</button>
+                </div>
+            </div>
+        </div>
+        <div class="selection-card" data-type="recite" data-status="done">
+            <div class="card-title"> <b>تم التسميع</b></div>
+            <div class="card-body" id="card-recite-done">
+                <div class="selection-range-row"
+                    data-from-surah="النساء"
+                    data-from-ayah="5"
+                    data-to-surah="المائدة"
+                    data-to-ayah="8"
+                    data-type="recite"
+                    data-status="done"
+                   >
+                    <span class="selection-range-text">من <b>النساء 5</b> إلى <b>المائدة 8</b></span>
+                    <button title="حذف هذا النطاق">✕</button>
+                </div>
+            </div>
+        </div>
+        <div class="selection-card" data-type="recite" data-status="required">
+            <div class="card-title"> <b>مطلوب التسميع</b></div>
+            <div class="card-body" id="card-recite-required">
+                <div class="selection-range-row"
+                    data-from-surah="الأنعام"
+                    data-from-ayah="2"
+                    data-to-surah="الأعراف"
+                    data-to-ayah="6"
+                    data-type="recite"
+                    data-status="required"
+                   >
+                    <span class="selection-range-text">من <b>الأنعام 2</b> إلى <b>الأعراف 6</b></span>
+                    <button title="حذف هذا النطاق">✕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="direction">
+            <label>طريقة السحب:
+                <select id="swipeDirection">
+                    <option value="horizontal">يمين/شمال</option>
+                    <option value="vertical">فوق/تحت</option>
+                </select>
+            </label>
+        </div>
+        
+        <div class="range-select-container">
+            <button id="rangeSelectBtn">تحديد آيات</button>
+            <span id="rangeSelectMsg"></span>
+        </div>
+        
+        <button class="bookmark-btn" id="showBookmarks">العلامات المحفوظة ★</button>
+        <h1>المصحف الشريف - مصحف برواية حفص عن عاصم</h1>
+
+        <div id="controlsContainer">
+            <div id="selectionControls">
+                <div class="control-group">
+                    <label>السورة</label>
+                    <select id="surahSelect"></select>
+                </div>
+                <div class="control-group">
+                    <label>الجزء</label>
+                    <select id="juzSelect"></select>
+                </div>
+                <div class="control-group">
+                    <label>الحزب</label>
+                    <select id="hizbSelect"></select>
+                </div>
+                <div class="control-group">
+                    <label>الربع</label>
+                    <select id="quarterSelect"></select>
+                </div>
+            </div>
+
+            <div id="pageControls">
+                <button id="prevPage"><i class="bi bi-arrow-right-circle"></i> الصفحة السابقة</button>
+                <span id="pageNumber">1 / 604</span>
+                <button id="nextPage">الصفحة التالية <i class="bi bi-arrow-left-circle"></i></button>
+            </div>
+        </div>
+
+        <div class="page-decor">۞</div>
+        <div id="ayahContainer"></div>
+    </div>
+
+    <div id="bookmarksList">
+        <h3>العلامات المحفوظة <button id="closeBookmarks">✕</button></h3>
+        <div id="bookmarksContainer"></div>
+    </div>
+
+    <div id="bookmarkNotification"></div>
+
+    <div id="selectionMenu" class="selection-menu"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
